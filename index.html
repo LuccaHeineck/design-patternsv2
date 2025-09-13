@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Patterns</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="status" id="status">Conectando...</div>
+    
+    <div class="container">
+        <h1>Design Patterns</h1>
+        
+        <div class="grid">
+            <!-- Strategy -->
+            <div class="card">
+                <h2>🗺️ Strategy - GPS</h2>
+                <div class="row">
+                    <select id="gpsMode">
+                        <option value="car">Carro</option>
+                        <option value="public">Transporte público</option>
+                        <option value="bike">Bicicleta</option>
+                        <option value="walk">A pé</option>
+                    </select>
+                    <input type="number" id="gpsDistance" value="10" placeholder="Distância (km)">
+                </div>
+                <button onclick="estimateRoute()">Calcular</button>
+                <div class="result" id="gpsResult"></div>
+            </div>
+
+
+            <!-- Decorator -->
+            <div class="card">
+                <h2>🔔 Decorator - Notificações</h2>
+                <input id="message" placeholder="Mensagem" value="Teste">
+                <div class="checkboxes">
+                    <label><input type="checkbox" value="email"> Email</label>
+                    <label><input type="checkbox" value="sms"> SMS</label>
+                    <label><input type="checkbox" value="push"> Push</label>
+                    <label><input type="checkbox" value="whatsapp"> WhatsApp</label>
+                </div>
+                <button onclick="notify()">Enviar</button>
+                <div class="result" id="notifyResult"></div>
+            </div>
+
+            <!-- Builder -->
+            <div class="card">
+                <h2>📊 Builder - Relatórios</h2>
+                <input id="title" placeholder="Título" value="Relatório Vendas">
+                <div class="row">
+                    <select id="format">
+                        <option value="dashboard">Dashboard</option>
+                        <option value="chart">Gráfico</option>
+                    </select>
+                    <select id="source">
+                        <option value="database">Database</option>
+                        <option value="api">API</option>
+                    </select>
+                </div>
+                <div class="checkboxes">
+                    <label><input type="checkbox" value="date_filter"> Data</label>
+                    <label><input type="checkbox" value="bar_chart"> Barras</label>
+                </div>
+                <button onclick="build()">Gerar</button>
+                <div class="result" id="buildResult"></div>
+            </div>
+
+            <!-- Adapter -->
+            <div class="card">
+                <h2>🔌 Adapter - API Legacy</h2>
+                <div class="row">
+                    <input type="number" id="userId" value="1" placeholder="User ID">
+                    <button onclick="getUser()">Buscar</button>
+                </div>
+                <div class="result" id="userResult"></div>
+            </div>
+
+            <!-- State -->
+            <div class="card">
+                <h2>📦 State - Pedidos</h2>
+                <div>Status: <span class="badge pending" id="orderState">pending</span></div>
+                <div id="actions"></div>
+                <button onclick="reset()" style="background: #6b7280;">Reset</button>
+                <div class="result" id="stateResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
