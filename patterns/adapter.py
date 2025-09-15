@@ -1,5 +1,9 @@
 from abc import ABC, abstractmethod
 
+# Serve como uma forma de 'mapper' para adaptar a API legada
+# Nesse caso a API legada retorna dados em um formato diferente do que nossa aplicação espera
+# A classe Adapter faz essa conversão
+
 class OldAPIService:
     """Simula uma API legada que retorna dados em formato específico"""
     def get_user_data(self, user_id: int) -> dict:
@@ -8,17 +12,17 @@ class OldAPIService:
             "usr_nm": "João Silva",
             "usr_email": "joao@email.com",
             "usr_age": 30,
-            "usr_status": "A",  # A = Ativo
+            "usr_status": "A",  # 'Ativo'
             "usr_created": "2020-01-15",
             "usr_type": 1  # 1 = Admin, 2 = User
         }
 
 class ModernAPIInterface(ABC):
-    """Interface que nossa aplicação espera"""
     @abstractmethod
     def get_user_info(self, user_id: int) -> dict:
         pass
 
+# Classe concreta que extende a interface moderna e adapta a API legada
 class APIAdapter(ModernAPIInterface):
     def __init__(self, old_api: OldAPIService):
         self._old_api = old_api
