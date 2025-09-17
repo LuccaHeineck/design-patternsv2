@@ -19,14 +19,14 @@ class PendingState(OrderStateHandler):
             return {
                 "success": True,
                 "new_state": OrderState.PROCESSING.value,
-                "message": "📋 Pedido confirmado! Iniciando processamento...",
-                "available_actions": ["cancel"]
+                "message": "Pedido confirmado! Iniciando processamento...",
+                "available_actions": []
             }
         elif action == "cancel":
             return {
                 "success": True,
                 "new_state": OrderState.CANCELLED.value,
-                "message": "❌ Pedido cancelado",
+                "message": "Pedido cancelado",
                 "available_actions": []
             }
         return {"success": False, "message": "Ação não permitida no estado pendente"}
@@ -37,14 +37,14 @@ class ProcessingState(OrderStateHandler):
             return {
                 "success": True,
                 "new_state": OrderState.SHIPPED.value,
-                "message": "📦 Pedido enviado! Código de rastreamento: BR123456789",
-                "available_actions": ["deliver"]
+                "message": "Pedido enviado! Código de rastreamento: BR123456789",
+                "available_actions": []
             }
         elif action == "cancel":
             return {
                 "success": True,
                 "new_state": OrderState.CANCELLED.value,
-                "message": "❌ Pedido cancelado durante processamento",
+                "message": "Pedido cancelado durante processamento",
                 "available_actions": []
             }
         return {"success": False, "message": "Ação não permitida no estado processando"}
@@ -55,7 +55,7 @@ class ShippedState(OrderStateHandler):
             return {
                 "success": True,
                 "new_state": OrderState.DELIVERED.value,
-                "message": "✅ Pedido entregue com sucesso!",
+                "message": "Pedido entregue com sucesso!",
                 "available_actions": []
             }
         return {"success": False, "message": "Ação não permitida no estado enviado"}

@@ -55,7 +55,7 @@ async function estimateRoute() {
 
     show(
       "gpsResult",
-      `${data.icon} ${data.mode}<br>Tempo: ${data.time_min} min<br>Velocidade: ${data.speed}`
+      `${data.mode}<br>Tempo: ${data.time_min} min<br>Velocidade: ${data.speed}`
     );
   } catch (e) {
     show("gpsResult", e.message, false);

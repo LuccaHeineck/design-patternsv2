@@ -8,4 +8,3 @@ report_builder = ReportBuilder()
 api_adapter = APIAdapter(OldAPIService())
 current_order = Order()
 
-6

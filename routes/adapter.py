@@ -8,7 +8,7 @@ def get_user_info(user_id: int):
     try:
         user_info = api_adapter.get_user_info(user_id)
         return jsonify({
-            "source": "Adapted from Legacy API",
+            "source": "Adaptado da API legada.",
             "user": user_info
         })
     except Exception as e:

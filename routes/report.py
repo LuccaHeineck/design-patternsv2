@@ -11,8 +11,6 @@ def build_report():
 
     if 'title' in data:
         builder.set_title(data['title'])
-    if 'format' in data:
-        builder.set_format(data['format'])
     if 'data_source' in data:
         builder.set_data_source(data['data_source'])
     if 'filters' in data:
@@ -21,8 +19,6 @@ def build_report():
     if 'charts' in data:
         for chart in data['charts']:
             builder.add_chart(chart)
-    if 'export_format' in data:
-        builder.set_export_format(data['export_format'])
     if 'schedule' in data:
         builder.set_schedule(data['schedule'])
 

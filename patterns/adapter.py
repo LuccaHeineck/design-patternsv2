@@ -5,16 +5,16 @@ from abc import ABC, abstractmethod
 # A classe Adapter faz essa conversão
 
 class OldAPIService:
-    """Simula uma API legada que retorna dados em formato específico"""
+    # API legada que retorna dados em formato específico
     def get_user_data(self, user_id: int) -> dict:
         return {
             "usr_id": user_id,
             "usr_nm": "João Silva",
             "usr_email": "joao@email.com",
             "usr_age": 30,
-            "usr_status": "A",  # 'Ativo'
+            "usr_status": "A",
             "usr_created": "2020-01-15",
-            "usr_type": 1  # 1 = Admin, 2 = User
+            "usr_type": 1 # 1 para admin
         }
 
 class ModernAPIInterface(ABC):
